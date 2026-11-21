@@ -2,7 +2,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-#the original cube
+# Original cube vertices (8 corners)
 vertices = np.array([
     [0, 0, 0],
     [1, 0, 0],
@@ -14,28 +14,32 @@ vertices = np.array([
     [0, 1, 1]
 ])
 
-#the cube's edges
+# Cube edges (how the vertices connect)
 edges = [
     (0, 1), (1, 2), (2, 3), (3, 0),
     (4, 5), (5, 6), (6, 7), (7, 4),
     (0, 4), (1, 5), (2, 6), (3, 7)
 ]
 
-#creating a scaling matrix
+# Scaling matrix (multiply each coordinate by 2)
 scaling_matrix = np.array([
     [2, 0, 0],
     [0, 2, 0],
     [0, 0, 2]
 ])
 
-#applying the scaling transformation
+# Apply the scaling transformation
 scaled_vertices = vertices @ scaling_matrix.T
 
-#creating a 3D graph
-fig = plt.figure()
+# Display our reference vertex before and after scaling
+print("Original Vertex:", vertices[6])
+print("Scaled Vertex:", scaled_vertices[6])
+
+# Create the 3D graph
+fig = plt.figure(figsize=(8, 7))
 ax = fig.add_subplot(111, projection="3d")
 
-#drawing both cubes
+# Draw the original and scaled cubes
 for start, end in edges:
 
     # Original cube (blue)
@@ -44,7 +48,8 @@ for start, end in edges:
         original[:, 0],
         original[:, 1],
         original[:, 2],
-        color="blue"
+        color="blue",
+        linewidth=2
     )
 
     # Scaled cube (red)
@@ -53,21 +58,27 @@ for start, end in edges:
         scaled[:, 0],
         scaled[:, 1],
         scaled[:, 2],
-        color="red"
+        color="red",
+        linewidth=2
     )
 
-#labeling the graph
+# Set axis limits
+ax.set_xlim(0, 2)
+ax.set_ylim(0, 2)
+ax.set_zlim(0, 2)
+
+# Label the graph
 ax.set_title("3D Scaling Transformation")
 ax.set_xlabel("X")
 ax.set_ylabel("Y")
 ax.set_zlabel("Z")
 
-ax.set_xlim(0, 2)
-ax.set_ylim(0, 2)
-ax.set_zlim(0, 2)
+# Keep equal proportions
 ax.set_box_aspect((1, 1, 1))
 
-plt.show()
+# Add a legend
+ax.plot([], [], [], color="blue", label="Original Cube")
+ax.plot([], [], [], color="red", label="Scaled Cube")
+ax.legend()
 
-#the original is in blue and the scaled is in red
-#the scaling factor is 2 in all dimensions
+plt.show()
